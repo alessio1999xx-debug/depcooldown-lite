@@ -5,6 +5,8 @@ depcooldown-lite helps with a dependency cooldown for the pins you already commi
 - Nothing to `pip install`. One file per run, no config, no state.
 - Flags: `--cooldown`, `--json`, `--version`.
 
+Need `poetry.lock` / `uv.lock` / pnpm / Yarn, a suggested older version, or an offline cache? That is the full [DepCooldown](https://py-forge.com/products/depcooldown-dependency-release-age-gate?utm_source=github&utm_medium=readme&utm_campaign=depcooldown-lite) (one-time payment, yours to keep, no subscription). A table later in this README lists what lite does and what the paid tool adds. Or get every PyForge tool, current and future, with the [All-Access Pass](https://py-forge.com/pass?utm_source=github&utm_medium=readme&utm_campaign=depcooldown-lite) ($99, one payment).
+
 ## Install
 
 ```bash
@@ -16,9 +18,10 @@ python3 depcooldown_lite.py --help
 
 ```bash
 python3 depcooldown_lite.py requirements.txt
+# Recorded 25 Nov 2026, Europe/Rome. Ages change as time passes.
 # 2 pinned pypi packages in requirements.txt, cooldown 7 days
-#   OK         requests==2.32.3  (894.7 days old)
-#   OK         urllib3==2.2.3  (788.9 days old)
+#   OK         requests==2.32.3  (909.3 days old)
+#   OK         urllib3==2.2.3  (803.5 days old)
 # OK: nothing inside the cooldown
 
 python3 depcooldown_lite.py package-lock.json --cooldown 3
@@ -48,17 +51,17 @@ New pip versions have `--uploaded-prior-to` and uv has `exclude-newer`, which st
 
 depcooldown-lite checks one `requirements*.txt` or `package-lock.json` against the live registry and tells you which pins are too new. That's it.
 
-The full **[DepCooldown](https://py-forge.com/products/depcooldown-dependency-release-age-gate?utm_source=github&utm_medium=readme&utm_campaign=depcooldown-lite)** helps with:
+| Capability | Lite (free) | Paid DepCooldown |
+| --- | --- | --- |
+| Files | One `requirements*.txt` or `package-lock.json` | Also `pyproject.toml`, `poetry.lock`, `uv.lock`, `npm-shrinkwrap.json`, `pnpm-lock.yaml` and `yarn.lock` |
+| Live registry age check, configurable `--cooldown` | Yes | Yes |
+| Suggest an older version already outside the cooldown | No | Yes |
+| `--diff-base` for brand-new deps and major version jumps | No | Yes |
+| Offline mode (local JSON cache of registry dates) | No | Yes |
+| Reviewed, expiring allow-list overrides | No | Yes (`--allow`, `--allow-file`) |
+| Output | Plain text or `--json` | Text plus a Markdown CI summary (`--markdown-summary`) |
 
-- `uv.lock`, `poetry.lock` and `pyproject.toml` as well as requirements and npm lockfiles
-- a suggested older version that is outside the cooldown, for each flagged package
-- `--diff-base` against a git ref to flag brand-new dependencies and major version jumps
-- an offline mode that reuses a local JSON cache of registry release dates
-- a Markdown report for the CI job summary
-
-One-time payment, yours to keep. No subscription.
-
-Or get every PyForge tool, current and future, with the [All-Access Pass](https://py-forge.com/pass?utm_source=github&utm_medium=readme&utm_campaign=depcooldown-lite).
+One-time payment, yours to keep. No subscription. Full tool: [DepCooldown](https://py-forge.com/products/depcooldown-dependency-release-age-gate?utm_source=github&utm_medium=readme&utm_campaign=depcooldown-lite). Or get every PyForge tool, current and future, with the [All-Access Pass](https://py-forge.com/pass?utm_source=github&utm_medium=readme&utm_campaign=depcooldown-lite) ($99, one payment).
 
 See also [pthguard-lite](https://github.com/alessio1999xx-debug/pthguard-lite), which scans a virtualenv for `.pth` startup backdoors.
 
