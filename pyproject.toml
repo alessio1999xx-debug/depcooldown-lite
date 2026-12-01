@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "depcooldown-lite"
-version = "0.1.0"
+version = "0.1.1"
 description = "Dependency cooldown check: fail CI when a pinned PyPI or npm package is newer than N days."
 readme = "README.md"
 license = "MIT"

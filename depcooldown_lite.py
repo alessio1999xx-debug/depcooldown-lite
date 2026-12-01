@@ -7,7 +7,7 @@ them is younger than the cooldown (default 7 days). Read-only, stdlib-only.
 
 MIT License. Full version (lockfile diffing, safe-version suggestions, offline
 cache, uv.lock / poetry.lock / pyproject.toml, Markdown CI summary):
-https://py-forge.com/products/depcooldown-dependency-release-age-gate
+https://py-forge.com/products/depcooldown-dependency-release-age-gate?utm_source=github&utm_medium=cli&utm_campaign=depcooldown-lite
 """
 
 from __future__ import annotations
@@ -23,7 +23,12 @@ import urllib.parse
 import urllib.request
 from typing import Callable, Dict, List, Optional, Tuple
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
+
+PRO_URL = (
+    "https://py-forge.com/products/depcooldown-dependency-release-age-gate"
+    "?utm_source=github&utm_medium=cli&utm_campaign=depcooldown-lite"
+)
 
 PYPI_URL = "https://pypi.org/pypi/{package}/json"
 NPM_URL = "https://registry.npmjs.org/{package}"
@@ -125,6 +130,9 @@ def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
         prog="depcooldown_lite.py",
         description="Fail CI when a pinned PyPI/npm dependency was released fewer than N days ago.",
+        epilog=("Full version (poetry.lock / uv.lock / pnpm / Yarn, suggested older "
+                "version, offline cache):\n" + PRO_URL),
+        formatter_class=argparse.RawDescriptionHelpFormatter,
     )
     p.add_argument("file", help="requirements.txt or package-lock.json")
     p.add_argument("-c", "--cooldown", type=int, default=7, help="minimum release age in days (default 7)")
