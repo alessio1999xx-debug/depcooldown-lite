@@ -1,13 +1,23 @@
 # depcooldown-lite: dependency cooldown check that fails CI when a pinned PyPI or npm package is too new
 
+[![PyPI](https://img.shields.io/pypi/v/depcooldown-lite)](https://pypi.org/project/depcooldown-lite/)
+
 depcooldown-lite helps with a dependency cooldown for the pins you already committed: it reads a `requirements.txt` or `package-lock.json`, asks the public PyPI / npm registry when each pinned version was published, and exits `1` if any is younger than `--cooldown` days (default 7). One file, Python 3.9+ standard library only, read-only, MIT.
 
-- Nothing to `pip install`. One file per run, no config, no state.
-- Flags: `--cooldown`, `--json`, `--version`.
+- Optional `pip install`, or just download the one file. One file per run, no config, no state.
+- Flags: `--cooldown`, `--json`, `--version`. After `pip install`, use `depcooldown-lite` in place of `python3 depcooldown_lite.py`.
 
 Need `poetry.lock` / `uv.lock` / pnpm / Yarn, a suggested older version, or an offline cache? That is the full [DepCooldown](https://py-forge.com/products/depcooldown-dependency-release-age-gate?utm_source=github&utm_medium=readme&utm_campaign=depcooldown-lite) (one-time payment, yours to keep, no subscription). A table later in this README lists what lite does and what the paid tool adds. Or get every PyForge tool, current and future, with the [All-Access Pass](https://py-forge.com/pass?utm_source=github&utm_medium=readme&utm_campaign=depcooldown-lite) ($99, one payment).
 
 ## Install
+
+```bash
+pip install depcooldown-lite
+# or: pipx install depcooldown-lite
+depcooldown-lite --help
+```
+
+Or download the single file (Python 3.9+, stdlib only, no extra packages):
 
 ```bash
 curl -fsSLO https://raw.githubusercontent.com/alessio1999xx-debug/depcooldown-lite/main/depcooldown_lite.py
